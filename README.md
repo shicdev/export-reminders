@@ -1,38 +1,48 @@
 # export-reminders
 
-导出指定日期（默认当天）在 macOS「提醒事项」中已完成的事项，格式化为 Markdown 并复制到系统剪贴板。
+A fast macOS CLI tool built with Swift and EventKit that exports completed Apple Reminders for a given date (today by default) as Markdown and copies the result to the system clipboard.
 
-## 目录结构
+## Requirements
+
+- macOS
+- `swiftc` (Xcode or Xcode Command Line Tools)
+- `zsh`
+
+## Project Structure
 
 ```text
 .
 ├── src/
-│   ├── main.swift      # 基于 EventKit 查询并写入剪贴板
-│   └── Info.plist      # 声明提醒事项访问权限描述
-├── install.zsh         # 编译、签名并安装到 XDG 目录
-├── uninstall.zsh       # 从 XDG 目录卸载并清理 build/
+│   ├── main.swift      # Queries EventKit and writes Markdown to the clipboard
+│   └── Info.plist      # Embedded Reminders usage descriptions for macOS TCC
+├── install.zsh         # Compiles, ad-hoc signs, and installs to XDG bin dir
+├── uninstall.zsh       # Removes the installed binary and cleans build/
 └── .gitignore
 ```
 
-## 安装与卸载
+## Installation & Uninstallation
 
 ```zsh
-# 安装到 ${XDG_BIN_HOME:-$HOME/.local/bin}/export-reminders
+# Compile and install to ${XDG_BIN_HOME:-$HOME/.local/bin}/export-reminders
 ./install.zsh
 
-# 卸载并清理构建产物
+# Uninstall the binary and remove build artifacts
 ./uninstall.zsh
 ```
 
-## 用法
+Make sure `${XDG_BIN_HOME:-$HOME/.local/bin}` is in your `PATH`.
+
+## Usage
 
 ```zsh
-# 导出当天完成的提醒事项到剪贴板
+# Export reminders completed today to the clipboard
 export-reminders
 
-# 导出指定日期完成的提醒事项到剪贴板
+# Export reminders completed on a specific date to the clipboard
 export-reminders 2026-12-17
 
-# 查看帮助
+# Show help
 export-reminders --help
 ```
+
+> On the first run, macOS will prompt for permission to access **Reminders**. Grant access in **System Settings → Privacy & Security → Reminders** if needed.
