@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>local.user.export-reminders</string>
+	<key>CFBundleName</key>
+	<string>export-reminders</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>用于读取指定日期已完成的提醒事项并复制到剪贴板。</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>用于读取指定日期已完成的提醒事项并复制到剪贴板。</string>
+</dict>
+</plist>
