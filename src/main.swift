@@ -1,11 +1,10 @@
-import AppKit
 import EventKit
 import Foundation
 
 func printUsage() {
     print("""
     用法: export-reminders [YYYY-MM-DD]
-    不传参数时默认导出当天完成的提醒事项，结果复制到剪贴板。
+    不传参数时默认导出当天完成的提醒事项，并以 Markdown 格式输出到标准输出。
     """)
 }
 
@@ -148,7 +147,7 @@ func run() -> Int32 {
     }
 
     if dayCompleted.isEmpty {
-        print("\(dateLabel) 没有找到已完成的提醒事项。")
+        fputs("\(dateLabel) 没有找到已完成的提醒事项。\n", stderr)
         return 0
     }
 
@@ -201,15 +200,7 @@ func run() -> Int32 {
     ].joined(separator: "\n")
 
     let fullContent = header + "\n" + listBlocks.joined(separator: "\n")
-
-    let pasteboard = NSPasteboard.general
-    pasteboard.clearContents()
-    guard pasteboard.setString(fullContent, forType: .string) else {
-        fputs("写入系统剪贴板失败。\n", stderr)
-        return 1
-    }
-
-    print("已将 \(dateLabel) 的 \(dayCompleted.count) 项已完成提醒事项复制到剪贴板。")
+    print(fullContent)
     return 0
 }
 

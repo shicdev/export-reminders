@@ -7,8 +7,8 @@
 	<key>CFBundleName</key>
 	<string>export-reminders</string>
 	<key>NSRemindersUsageDescription</key>
-	<string>用于读取指定日期已完成的提醒事项并复制到剪贴板。</string>
+	<string>用于读取指定日期已完成的提醒事项。</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>用于读取指定日期已完成的提醒事项并复制到剪贴板。</string>
+	<string>用于读取指定日期已完成的提醒事项。</string>
 </dict>
 </plist>

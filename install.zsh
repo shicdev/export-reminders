@@ -16,7 +16,6 @@ mkdir -p "$BUILD_DIR"
 print -r -- "正在编译 $APP_NAME..."
 swiftc -O \
   -framework EventKit \
-  -framework AppKit \
   -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$PLIST_FILE" \
   "$SRC_FILE" -o "$BUILD_BIN"
 
